@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Turkey Run — A Thanksgiving Escape</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #e8643c; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* Touch controls: only on coarse-pointer devices, so desktop screenshots stay clean. */
+  .touch-btn {
+    display: none;
+    position: fixed;
+    z-index: 10;
+    border: 2px solid rgba(255, 246, 232, 0.8);
+    border-radius: 999px;
+    background: rgba(38, 22, 12, 0.55);
+    color: #fff6e8;
+    font: 700 18px system-ui, sans-serif;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #jump-btn { right: 20px; bottom: 20px; width: 96px; height: 96px; font-size: 22px; }
+  #pause-btn { right: 20px; top: 20px; width: 56px; height: 56px; }
+  @media (pointer: coarse) {
+    .touch-btn { display: block; }
+  }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Turkey Run: a turkey flees the farm at Thanksgiving — jump the fences and hay bales, dodge foxes and the farmer, collect corn and golden feathers"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<button id="jump-btn" class="touch-btn" type="button" aria-label="Jump">JUMP</button>
+<button id="pause-btn" class="touch-btn" type="button" aria-label="Pause">II</button>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
